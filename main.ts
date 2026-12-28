@@ -7,6 +7,8 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'fs'
 
 const f = readdirSync('/input')[0]
+// Byte-wise scan: comma, double-quote and LF are ASCII and never appear
+// inside a multi-byte UTF-8 sequence, so no decoding is needed.
 const buf = readFileSync('/input/' + f)
 const out = []
 let fields = 1
